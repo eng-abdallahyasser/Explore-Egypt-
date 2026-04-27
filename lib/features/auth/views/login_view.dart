@@ -22,39 +22,6 @@ class LoginView extends GetView<LoginController> {
             color: const Color(0x33C0C0C0), // rgba(192, 192, 192, 0.2)
           ),
 
-          // Status Bar Mockup (simplified)
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 44,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 21),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "9:41",
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const Row(
-                    children: [
-                      Icon(Icons.signal_cellular_4_bar, size: 17, color: Colors.black),
-                      SizedBox(width: 5),
-                      Icon(Icons.wifi, size: 17, color: Colors.black),
-                      SizedBox(width: 5),
-                      Icon(Icons.battery_full, size: 24, color: Colors.black),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-
           // Back Button (Arrow_left_long)
           Positioned(
             left: 31,
@@ -109,7 +76,11 @@ class LoginView extends GetView<LoginController> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           // Placeholder for google icon
-                          const Icon(Icons.g_mobiledata, color: Colors.red, size: 30),
+                          Image.asset(
+                            "assets/images/google.png",
+                            height: 30,
+                            width: 30,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             "Google",
@@ -145,7 +116,12 @@ class LoginView extends GetView<LoginController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.facebook, color: Colors.white, size: 24),
+                          Image.asset(
+                            "assets/images/facebook.png",
+                            height: 30,
+                            width: 30,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             "Facebook",
@@ -203,7 +179,8 @@ class LoginView extends GetView<LoginController> {
                     ],
                   ),
                   child: TextField(
-                    onChanged: (value) => controller.emailController.value = value,
+                    onChanged: (value) =>
+                        controller.emailController.value = value,
                     decoration: InputDecoration(
                       hintText: "Mail",
                       hintStyle: GoogleFonts.montserrat(
@@ -211,7 +188,9 @@ class LoginView extends GetView<LoginController> {
                         fontWeight: FontWeight.w400,
                         color: Colors.black.withOpacity(0.5),
                       ),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
                       border: InputBorder.none,
                     ),
                   ),
@@ -231,30 +210,38 @@ class LoginView extends GetView<LoginController> {
                       ),
                     ],
                   ),
-                  child: Obx(() => TextField(
-                    onChanged: (value) => controller.passwordController.value = value,
-                    obscureText: !controller.isPasswordVisible.value,
-                    decoration: InputDecoration(
-                      hintText: "Password",
-                      hintStyle: GoogleFonts.montserrat(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black.withOpacity(0.5),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                      border: InputBorder.none,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          controller.isPasswordVisible.value
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: AppColors.primary,
-                          size: 20,
+                  child: Obx(
+                    () => TextField(
+                      onChanged: (value) =>
+                          controller.passwordController.value = value,
+                      obscureText: !controller.isPasswordVisible.value,
+                      decoration: InputDecoration(
+                        hintText: "Password",
+                        hintStyle: GoogleFonts.montserrat(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black.withOpacity(0.5),
                         ),
-                        onPressed: controller.togglePasswordVisibility,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                        border: InputBorder.none,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            controller.isPasswordVisible.value
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: controller.isPasswordVisible.value
+                                ? AppColors.primary
+                                : Colors.grey,
+                            size: 20,
+                          ),
+                          onPressed: controller.togglePasswordVisibility,
+                        ),
                       ),
                     ),
-                  )),
+                  ),
                 ),
               ],
             ),
@@ -310,7 +297,8 @@ class LoginView extends GetView<LoginController> {
 
           // Sign up link
           Positioned(
-            bottom: 80, // Adjusted for typical screen height instead of fixed 896
+            bottom:
+                80, // Adjusted for typical screen height instead of fixed 896
             left: 0,
             right: 0,
             child: Center(
@@ -325,28 +313,14 @@ class LoginView extends GetView<LoginController> {
                     const TextSpan(text: "Don’t have an account yet? "),
                     TextSpan(
                       text: "Sign up",
-                      style: const TextStyle(fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () => Get.toNamed(AppRoutes.SIGNUP),
                     ),
                   ],
-                ),
-              ),
-            ),
-          ),
-
-          // Home Indicator Mockup
-          Positioned(
-            bottom: 8,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Container(
-                width: 134,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(100),
                 ),
               ),
             ),

@@ -78,6 +78,12 @@ class ProfileView extends GetView<ProfileController> {
                       _buildMenuItem("Payment", Icons.credit_card_outlined),
                       _buildMenuItem("Help Center", Icons.help_outline),
                       _buildMenuItem("Setting", Icons.settings_outlined),
+                      _buildMenuItem(
+                        "Logout",
+                        Icons.logout,
+                        color: Colors.redAccent,
+                        onTap: () => controller.logout(),
+                      ),
                     ],
                   ),
                 ),
@@ -90,24 +96,38 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  Widget _buildMenuItem(String title, IconData icon) {
+  Widget _buildMenuItem(
+    String title,
+    IconData icon, {
+    VoidCallback? onTap,
+    Color color = Colors.black,
+  }) {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 15),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: GoogleFonts.montserrat(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black,
+        InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.montserrat(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: color,
+                  ),
                 ),
-              ),
-              Icon(icon, color: const Color(0xFFDFE6E9), size: 20),
-            ],
+                Icon(
+                  icon,
+                  color: color == Colors.black
+                      ? const Color(0xFFDFE6E9)
+                      : color.withOpacity(0.5),
+                  size: 20,
+                ),
+              ],
+            ),
           ),
         ),
         Container(

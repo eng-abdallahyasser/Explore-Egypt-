@@ -8,11 +8,10 @@ import 'package:explore_egypt/features/auth/views/signup_view.dart';
 import 'package:get/get.dart';
 import 'app_routes.dart';
 
-
 class AppPages {
   static final routes = [
     GetPage(
-      name: AppRoutes.INITIAL,
+      name: AppRoutes.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
     ),
