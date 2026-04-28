@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/bindings/initial_binding.dart';
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://womgqbkwuazgnirnmtux.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvbWdxYmt3dWF6Z25pcm5tdHV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczODM2MDksImV4cCI6MjA5Mjk1OTYwOX0.UyBJDAKB7C3misEI4eaPI3ciO6NwQnApemkzKBi3wDo',
+  );
   runApp(const ExploreEgyptApp());
 }
 

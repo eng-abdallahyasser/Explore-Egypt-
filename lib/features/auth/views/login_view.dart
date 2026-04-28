@@ -179,8 +179,7 @@ class LoginView extends GetView<LoginController> {
                     ],
                   ),
                   child: TextField(
-                    onChanged: (value) =>
-                        controller.emailController.value = value,
+                    controller: controller.emailController,
                     decoration: InputDecoration(
                       hintText: "Mail",
                       hintStyle: GoogleFonts.montserrat(
@@ -212,8 +211,7 @@ class LoginView extends GetView<LoginController> {
                   ),
                   child: Obx(
                     () => TextField(
-                      onChanged: (value) =>
-                          controller.passwordController.value = value,
+                      controller: controller.passwordController,
                       obscureText: !controller.isPasswordVisible.value,
                       decoration: InputDecoration(
                         hintText: "Password",
@@ -266,29 +264,33 @@ class LoginView extends GetView<LoginController> {
             top: 528,
             left: 30,
             right: 30,
-            child: GestureDetector(
-              onTap: controller.login,
-              child: Container(
-                height: 50,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(30),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.25),
-                      offset: const Offset(0, 4),
-                      blurRadius: 4,
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: Text(
-                    "Log in",
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+            child: Obx(
+              () => GestureDetector(
+                onTap: controller.isLoading.value ? null : controller.login,
+                child: Container(
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(30),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.25),
+                        offset: const Offset(0, 4),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: controller.isLoading.value
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : Text(
+                            "Log in",
+                            style: GoogleFonts.poppins(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
                   ),
                 ),
               ),

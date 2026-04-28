@@ -1,3 +1,4 @@
+import 'package:explore_egypt/core/middleware/auth_middleware.dart';
 import 'package:explore_egypt/features/home/bindings/home_binding.dart';
 import 'package:explore_egypt/features/home/views/home_view.dart';
 import 'package:explore_egypt/features/profile/bindings/profile_binding.dart';
@@ -14,21 +15,25 @@ class AppPages {
       name: AppRoutes.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
+      middlewares: [AuthMiddleware()],
     ),
     GetPage(
       name: AppRoutes.PROFILE,
       page: () => const ProfileView(),
       binding: ProfileBinding(),
+      middlewares: [AuthMiddleware()],
     ),
     GetPage(
       name: AppRoutes.LOGIN,
       page: () => const LoginView(),
       binding: AuthBinding(),
+      middlewares: [AuthMiddleware()],
     ),
     GetPage(
       name: AppRoutes.SIGNUP,
       page: () => const SignUpView(),
       binding: AuthBinding(),
+      middlewares: [AuthMiddleware()],
     ),
   ];
 }

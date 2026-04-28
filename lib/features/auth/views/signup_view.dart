@@ -162,19 +162,19 @@ class SignUpView extends GetView<SignUpController> {
                 // First Name
                 _buildInputField(
                   hint: "First Name",
-                  onChanged: (v) => controller.firstNameController.value = v,
+                  controller: controller.firstNameController,
                 ),
                 const SizedBox(height: 20),
                 // Last Name
                 _buildInputField(
                   hint: "Last Name",
-                  onChanged: (v) => controller.lastNameController.value = v,
+                  controller: controller.lastNameController,
                 ),
                 const SizedBox(height: 20),
                 // Mail
                 _buildInputField(
                   hint: "Mail",
-                  onChanged: (v) => controller.emailController.value = v,
+                  controller: controller.emailController,
                 ),
                 const SizedBox(height: 20),
                 // Password
@@ -193,7 +193,7 @@ class SignUpView extends GetView<SignUpController> {
                   ),
                   child: Obx(
                     () => TextField(
-                      onChanged: (v) => controller.passwordController.value = v,
+                      controller: controller.passwordController,
                       obscureText: !controller.isPasswordVisible.value,
                       decoration: InputDecoration(
                         hintText: "Password",
@@ -212,7 +212,7 @@ class SignUpView extends GetView<SignUpController> {
                             controller.isPasswordVisible.value
                                 ? Icons.visibility
                                 : Icons.visibility_off,
-                            color:controller.isPasswordVisible.value
+                            color: controller.isPasswordVisible.value
                                 ? AppColors.primary
                                 : Colors.grey,
                             size: 20,
@@ -246,29 +246,33 @@ class SignUpView extends GetView<SignUpController> {
             top: 668,
             left: 30,
             right: 30,
-            child: GestureDetector(
-              onTap: controller.signUp,
-              child: Container(
-                height: 50,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(30),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.25),
-                      offset: const Offset(0, 4),
-                      blurRadius: 4,
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: Text(
-                    "Sign up",
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+            child: Obx(
+              () => GestureDetector(
+                onTap: controller.isLoading.value ? null : controller.signUp,
+                child: Container(
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(30),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.25),
+                        offset: const Offset(0, 4),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: controller.isLoading.value
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : Text(
+                            "Sign up",
+                            style: GoogleFonts.poppins(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
                   ),
                 ),
               ),
@@ -312,7 +316,7 @@ class SignUpView extends GetView<SignUpController> {
 
   Widget _buildInputField({
     required String hint,
-    required Function(String) onChanged,
+    required TextEditingController controller,
   }) {
     return Container(
       height: 50,
@@ -328,7 +332,7 @@ class SignUpView extends GetView<SignUpController> {
         ],
       ),
       child: TextField(
-        onChanged: onChanged,
+        controller: controller,
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: GoogleFonts.montserrat(
