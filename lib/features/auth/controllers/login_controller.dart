@@ -86,11 +86,4 @@ class LoginController extends GetxController {
       margin: const EdgeInsets.all(15),
     );
   }
-
-  @override
-  void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-    super.onClose();
-  }
 }

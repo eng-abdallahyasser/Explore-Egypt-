@@ -13,53 +13,151 @@ class LoginView extends GetView<LoginController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Stack(
-        children: [
-          // Background Overlay (Rectangle 5)
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            color: const Color(0x33C0C0C0), // rgba(192, 192, 192, 0.2)
-          ),
-
-          // Back Button (Arrow_left_long)
-          Positioned(
-            left: 31,
-            top: 65,
-            child: IconButton(
-              icon: const Icon(Icons.arrow_back, size: 30),
-              onPressed: () => Get.back(),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-            ),
-          ),
-
-          // Title "Log in"
-          Positioned(
-            left: 30,
-            top: 128,
-            child: Text(
-              "Log in",
-              style: GoogleFonts.poppins(
-                fontSize: 30,
-                fontWeight: FontWeight.w700,
-                color: Colors.black,
-              ),
-            ),
-          ),
-
-          // Social Login Buttons
-          Positioned(
-            top: 204,
-            left: 30,
-            right: 30,
-            child: Row(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        color: const Color(0x33C0C0C0), // Background Overlay
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 30),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Google Button
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => controller.socialLogin('google'),
-                    child: Container(
+                const SizedBox(height: 25),
+                // Back Button
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, size: 30),
+                  onPressed: () => Get.back(),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                ),
+                const SizedBox(height: 33),
+                // Title "Log in"
+                Text(
+                  "Log in",
+                  style: GoogleFonts.poppins(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(height: 46),
+                // Social Login Buttons
+                Row(
+                  children: [
+                    // Google Button
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => controller.socialLogin('google'),
+                        child: Container(
+                          height: 50,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(30),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.25),
+                                offset: const Offset(0, 4),
+                                blurRadius: 4,
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                "assets/images/google.png",
+                                height: 30,
+                                width: 30,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                "Google",
+                                style: GoogleFonts.montserrat(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 20),
+                    // Facebook Button
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => controller.socialLogin('facebook'),
+                        child: Container(
+                          height: 50,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF3498DB),
+                            borderRadius: BorderRadius.circular(30),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.25),
+                                offset: const Offset(0, 4),
+                                blurRadius: 4,
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                "assets/images/facebook.png",
+                                height: 30,
+                                width: 30,
+                                color: Colors.white,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                "Facebook",
+                                style: GoogleFonts.montserrat(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 37),
+                // "Or log in using"
+                Center(
+                  child: Text(
+                    "Or log in using",
+                    style: GoogleFonts.roboto(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Center(
+                  child: Obx(
+                    () => Text(
+                      controller.message.value,
+                      style: GoogleFonts.roboto(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.red,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                // Input Fields
+                Column(
+                  children: [
+                    // Email Field
+                    Container(
                       height: 50,
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -72,38 +170,28 @@ class LoginView extends GetView<LoginController> {
                           ),
                         ],
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Placeholder for google icon
-                          Image.asset(
-                            "assets/images/google.png",
-                            height: 30,
-                            width: 30,
+                      child: TextField(
+                        controller: controller.emailController,
+                        decoration: InputDecoration(
+                          hintText: "Mail",
+                          hintStyle: GoogleFonts.montserrat(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black.withOpacity(0.5),
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            "Google",
-                            style: GoogleFonts.montserrat(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 20,
                           ),
-                        ],
+                          border: InputBorder.none,
+                        ),
                       ),
                     ),
-                  ),
-                ),
-                const SizedBox(width: 20),
-                // Facebook Button
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => controller.socialLogin('facebook'),
-                    child: Container(
+                    const SizedBox(height: 20),
+                    // Password Field
+                    Container(
                       height: 50,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF3498DB),
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(30),
                         boxShadow: [
                           BoxShadow(
@@ -113,221 +201,118 @@ class LoginView extends GetView<LoginController> {
                           ),
                         ],
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            "assets/images/facebook.png",
-                            height: 30,
-                            width: 30,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            "Facebook",
-                            style: GoogleFonts.montserrat(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                      child: Obx(
+                        () => TextField(
+                          controller: controller.passwordController,
+                          obscureText: !controller.isPasswordVisible.value,
+                          decoration: InputDecoration(
+                            hintText: "Password",
+                            hintStyle: GoogleFonts.montserrat(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black.withOpacity(0.5),
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 15,
+                            ),
+                            border: InputBorder.none,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                controller.isPasswordVisible.value
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                                color: controller.isPasswordVisible.value
+                                    ? AppColors.primary
+                                    : Colors.grey,
+                                size: 20,
+                              ),
+                              onPressed: controller.togglePasswordVisibility,
                             ),
                           ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
+                // Forgot Password
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    "Forgot your password?",
+                    style: GoogleFonts.roboto(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 46),
+                // Login Button
+                Obx(
+                  () => GestureDetector(
+                    onTap: controller.isLoading.value ? null : controller.login,
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(30),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.25),
+                            offset: const Offset(0, 4),
+                            blurRadius: 4,
+                          ),
                         ],
+                      ),
+                      child: Center(
+                        child: controller.isLoading.value
+                            ? const CircularProgressIndicator(
+                                color: Colors.white,
+                              )
+                            : Text(
+                                "Log in",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
                       ),
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-
-          // "Or log in using"
-          Positioned(
-            top: 291,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Text(
-                "Or log in using",
-                style: GoogleFonts.roboto(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.black,
-                ),
-              ),
-            ),
-          ),
-
-          // Input Fields
-          Positioned(
-            top: 342,
-            left: 30,
-            right: 30,
-            child: Column(
-              children: [
-                // Email Field
-                Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.25),
-                        offset: const Offset(0, 4),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: TextField(
-                    controller: controller.emailController,
-                    decoration: InputDecoration(
-                      hintText: "Mail",
-                      hintStyle: GoogleFonts.montserrat(
+                const SizedBox(height: 50),
+                // Sign up link
+                Center(
+                  child: RichText(
+                    text: TextSpan(
+                      style: GoogleFonts.roboto(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black,
                       ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                      ),
-                      border: InputBorder.none,
+                      children: [
+                        const TextSpan(text: "Don’t have an account yet? "),
+                        TextSpan(
+                          text: "Sign up",
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () => Get.toNamed(AppRoutes.SIGNUP),
+                        ),
+                      ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Password Field
-                Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.25),
-                        offset: const Offset(0, 4),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: Obx(
-                    () => TextField(
-                      controller: controller.passwordController,
-                      obscureText: !controller.isPasswordVisible.value,
-                      decoration: InputDecoration(
-                        hintText: "Password",
-                        hintStyle: GoogleFonts.montserrat(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.black.withOpacity(0.5),
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 15,
-                        ),
-                        border: InputBorder.none,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            controller.isPasswordVisible.value
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                            color: controller.isPasswordVisible.value
-                                ? AppColors.primary
-                                : Colors.grey,
-                            size: 20,
-                          ),
-                          onPressed: controller.togglePasswordVisibility,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
-
-          // Forgot Password
-          Positioned(
-            top: 482,
-            right: 30,
-            child: Text(
-              "Forgot your password?",
-              style: GoogleFonts.roboto(
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: Colors.black,
-              ),
-            ),
-          ),
-
-          // Login Button
-          Positioned(
-            top: 528,
-            left: 30,
-            right: 30,
-            child: Obx(
-              () => GestureDetector(
-                onTap: controller.isLoading.value ? null : controller.login,
-                child: Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.25),
-                        offset: const Offset(0, 4),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: Center(
-                    child: controller.isLoading.value
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : Text(
-                            "Log in",
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          // Sign up link
-          Positioned(
-            bottom:
-                80, // Adjusted for typical screen height instead of fixed 896
-            left: 0,
-            right: 0,
-            child: Center(
-              child: RichText(
-                text: TextSpan(
-                  style: GoogleFonts.roboto(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black,
-                  ),
-                  children: [
-                    const TextSpan(text: "Don’t have an account yet? "),
-                    TextSpan(
-                      text: "Sign up",
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () => Get.toNamed(AppRoutes.SIGNUP),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

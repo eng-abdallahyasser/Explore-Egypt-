@@ -102,14 +102,5 @@ class SignUpController extends GetxController {
       colorText: Colors.red,
       margin: const EdgeInsets.all(15),
     );
-
-  @override
-  void onClose() {
-    firstNameController.dispose();
-    lastNameController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
-    super.onClose();
   }
-}
 }
